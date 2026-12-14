@@ -2,38 +2,33 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): N05
+- Lớp / Level: L2
+- Nhánh thực hiện: A
+- Repo nhóm: `K5-L2-DAY27-N05-FusionAudit`
 
 ## Thành viên
 
-Điền đầy đủ thành viên (4–5 người). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
-
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+|   1 | Nguyen Van Tho | 2A202603299 | tho.nv@student.vinai.edu.vn | P1 | Truong guideline (chot nguong `thresholds.yaml`, ghi ly do tu phan bo) |
+|   2 | Nguyen Van Hau | 2A202603282 | hau.nv@student.vinai.edu.vn | P2 | Nguoi chay lenh (`labkit`, `fusion_checks_l2.py`, giu ten tep) |
+|   3 | Nguyen Van Luong | 2A202603302 | luong.nv@student.vinai.edu.vn | P3 | Truong nhat ky (`audit_log.csv`, giu quy 30 luot) |
+|   4 | Nguyen Van Minh | 2A202603330 | minh.nv@student.vinai.edu.vn | P4 | Truong QC (`qc6.csv`, kiem moi nhan dinh co mot con so) |
+|   5 | Pham Duc Luc | 2A202603287 | lucpd16@student.vinai.edu.vn | P5 | Dieu phoi (giu gio, 5 slide) |
 
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
+Chia sequence 01-04 cho cac may: sequence 01 va 02 tren may P2, sequence 03 va 04 tren may P3. Truong nhat ky P3 la nguoi duy nhat ghi `audit_log.csv` de quy 30 luot khong bi dem trung.
 
-Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+## Ghi nhan T1 - Ba nhan chung (frame 0, sequence 01)
 
-## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
+- Xe do track: track_002 (toa do on dinh, speed ~ 0 m/s, hinh chieu cuboid khop anh cam01 va cam03, residual < 2 px)
+- Xe chay track: track_005 (speed ~ 8.5 m/s, hinh chieu cuboid lech nhe tren cam05 khoang 4 px so voi xe that)
+- Nhan chung dang bat dong (neu co): track_005 tren cam05 — cuboid chieu lech hon cam01 va cam03, can kiem tra co phai loi dong bo thoi gian hay chi do toc do cao
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+## Ca nhan
 
-## Cá nhân
-
-Mỗi thành viên tạo một báo cáo riêng trong `report/team/` theo dạng:
+Moi thanh vien tao mot bao cao rieng trong `report/team/` theo dang:
 
 ```text
 report/team/MSSV_HoTen.md
 ```
-
-Ví dụ: `report/team/2A20260001_NguyenVanAn.md`.

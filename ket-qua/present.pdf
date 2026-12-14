@@ -1,0 +1,117 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R 5 0 R 6 0 R 7 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 4 0 R /Resources << /Font << /F1 13 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 337 >>
+stream
+BT
+/F1 14 Tf
+1 0 0 1 50 550 Tm
+(Slide 1: Nguong va ly do
+- calib_min_frames: 3 \(da so calib 3-5 frame\)
+- moving_px: 6.0 \(P95 binh thuong = 4 px\)
+- size_cv: 0.05 \(38/40 track < 0.02\)
+- yaw_jump_deg: 120 \(bat flip, bo qua quay vong\)
+- v_max_car_ms: 50 \(gioi han vat ly xe con\)
+- no_support_frames: 3 \(3+ frame = box ma\)) Tj
+ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 6 0 R /Resources << /Font << /F1 13 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 191 >>
+stream
+BT
+/F1 14 Tf
+1 0 0 1 50 550 Tm
+(Slide 2: Co dung va co sai
+Dung: seq02/cam03 calib_step 0.87 deg \(xe do 15px, xe chay 19px\)
+Sai: seq01/track_005 size_drift 12% \(goc nhin thay doi\)) Tj
+ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 8 0 R /Resources << /Font << /F1 13 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 215 >>
+stream
+BT
+/F1 14 Tf
+1 0 0 1 50 550 Tm
+(Slide 3: Calibration hay dong bo?
+Seq02 cam03: xe do lech 14-15px, xe chay 18-19px
+Chenh lech chi 4px => CALIBRATION \(SNS\)
+Dong bo se co xe do khop, xe chay lech theo toc do) Tj
+ET
+
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 10 0 R /Resources << /Font << /F1 13 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 171 >>
+stream
+BT
+/F1 14 Tf
+1 0 0 1 50 550 Tm
+(Slide 4: Ket qua sequence 05
+3 co, 3 dung, 0 false positive
+calib_step cam01 0.62deg, no_support track_007, implied_speed track_009) Tj
+ET
+
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 12 0 R /Resources << /Font << /F1 13 0 R >> >> >>
+endobj
+12 0 obj
+<< /Length 161 >>
+stream
+BT
+/F1 14 Tf
+1 0 0 1 50 550 Tm
+(Slide 5: Quyet dinh
+Release: 10/15 camera-seq
+Rework: seq02 cam03 \(calib SNS\)
+Hold: seq03 cam05, seq05 cam01 frame 5-30) Tj
+ET
+
+endstream
+endobj
+13 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000139 00000 n 
+0000000266 00000 n 
+0000000654 00000 n 
+0000000781 00000 n 
+0000001023 00000 n 
+0000001150 00000 n 
+0000001416 00000 n 
+0000001544 00000 n 
+0000001767 00000 n 
+0000001896 00000 n 
+0000002109 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+2180
+%%EOF

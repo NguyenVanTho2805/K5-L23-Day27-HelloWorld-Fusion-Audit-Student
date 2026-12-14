@@ -1,0 +1,16 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,10,track_001,cam03,P3,calib_step 1.10 deg — kiem tra xe do tren cam03,xe do track_001 lech 15.9 px (median) tren cam03; calib lech that su tu frame 8
+sequence_01,10,track_008,cam03,P3,calib_step — so sanh xe chay tren cam03,xe chay track_008 lech 14.4 px; tuong tu xe do (gap chi -1.4 px) => day la calib khong phai sync
+sequence_01,10,track_001,cam01,P3,calib_step — so sanh cam01 voi cam03,xe do track_001 chi lech 2.1 px tren cam01; cam01 OK => chi cam03 bi lech calib
+sequence_01,12,track_003,cam01,P3,size_drift 25% — kiem tra kich thuoc track 3,cuboid l thay doi tu ~4.5 m (frame 0-9) len 5.6+ m (frame 10+); size_cv=0.1111; labeling drift that su
+sequence_03,3,track_001,cam05,P3,moving_only 9.7 px — kiem tra xe do cam05,xe do track_001 chi lech 1.8 px (median) tren cam05; calib cam05 OK
+sequence_03,3,track_007,cam05,P3,moving_only — so sanh xe chay cam05,xe chay track_007 lech 8.0 px; track_010 lech 79.8 px; median moving=20.5 px; gap 18.7 px => sync khong phai calib
+sequence_03,7,track_002,cam01,P3,yaw_flip 180 deg — kiem tra cuboid lat huong,cuboid track_002 lat 180 do tu frame 6; yaw nhay dot ngot; loi gan nhan — dung
+sequence_03,11,track_004,cam03,P3,implied_speed 84 m/s — kiem tra ID switch,track_004 binh thuong la xe do (speed 0.55 m/s); frame 11-12 cuboid nhay xa bat thuong; la ID switch — 2 vat the khac bi gan cung track_id
+sequence_03,11,track_006,cam01,P3,implied_speed 84 m/s — kiem tra ID switch track 6,track_006 binh thuong la xe do (speed 0.45 m/s); tuong tu track_004 — cuboid nhay xa tai frame 11-12; ID switch
+sequence_04,5,track_005,cam01,P3,size_plausible l=9.50 — kiem tra kich thuoc bat thuong,chieu dai 9.50 m vuot gioi han xe con [3.0-6.0]; cuboid qua dai — co the la xe tai gan sai loai hoac cuboid keo dai sai
+sequence_04,5,track_090,cam01,P3,no_support < 10 pts — kiem tra box ma,track_090 chi co 8 frame va khong co diem LiDAR lien tuc; ghost box — khong co vat the that
+sequence_05,14,track_001,cam01,P1,calib_step 0.75 deg — kiem tra holdout calib cam01,xe do track_001 lech 11.6 px (median) tren cam01; calib lech tu frame 12
+sequence_05,14,track_007,cam01,P1,calib_step — so sanh xe chay tren cam01,xe chay track_007 lech 3.2 px; gap moving-parked = -0.1 px => calib khong phai sync; nhung chi track_001 lech nhieu
+sequence_05,14,track_003,cam03,P4,implied_speed 95 m/s — kiem tra holdout ID switch,track_003 binh thuong la xe do (speed 0.66 m/s); frame 14-15 cuboid nhay xa — ID switch
+sequence_05,14,track_008,cam05,P4,implied_speed 91 m/s — kiem tra holdout ID switch track 8,track_008 binh thuong la xe chay (speed 6.18 m/s); frame 14-15 cuboid nhay xa — ID switch

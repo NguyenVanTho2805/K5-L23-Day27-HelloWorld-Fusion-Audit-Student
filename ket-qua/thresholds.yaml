@@ -1,0 +1,13 @@
+# Day 27 · nguong cua nhom. Moi dong mot ly do lay tu track_health_0N.csv.
+calib_deg: 0.5          # tieu chi lo, khong doi
+calib_min_frames: 3     # lý do: 20 frame/seq, calib lech se xuat hien lien tuc; 3 frame loc nhieu ngau nhien nhung bat duoc calib lech ngan
+moving_px: 6.0          # lý do: residual pho bien 1.4-4.8 px (40 track); seq03 track10 dat 6.6 px, seq04 track5 dat 8.5 px; 6.0 px la P95+ cua track binh thuong
+moving_speed_ms: 1.0    # lý do: track do co speed 0.36-0.75 m/s; track chay co speed 6.77-13.36 m/s; khoang cach ro tai 1.0 m/s
+size_cv: 0.05           # lý do: 38/41 track co size_cv = 0.0; seq03 track4 (0.021) va track6 (0.021) binh thuong; seq01 track3 dat 0.1111 — bat thuong; 0.05 tach ro
+yaw_jump_deg: 120       # lý do: hau het track co max_yaw_jump = 0.0 deg; seq03 track2 dat 180.0 deg (yaw flip); 120 bat flip ma khong bat quay vong
+v_max_car_ms: 50        # lý do: track nhanh nhat 13.36 m/s (48 km/h); 50 m/s (180 km/h) la gioi han vat ly xe con; vuot la ID switch
+no_support_frames: 3    # lý do: seq04 track90 chi co 8 frame va khong co residual — nghi box ma; 3 frame lien tuc khong co diem la dau hieu ro
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Day 27 - Kiem dinh hop nhat Camera-LiDAR - Nhom N05</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+.slide { width: 960px; height: 540px; margin: 20px auto; padding: 40px; box-sizing: border-box; border: 2px solid #333; page-break-after: always; position: relative; }
+.slide h1 { font-size: 28px; color: #1a5276; margin-bottom: 20px; }
+.slide h2 { font-size: 22px; color: #2c3e50; margin-bottom: 15px; }
+.slide p, .slide li { font-size: 16px; line-height: 1.6; }
+.slide table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.slide th, .slide td { border: 1px solid #bbb; padding: 6px 10px; text-align: left; }
+.slide th { background: #2c3e50; color: white; }
+.footer { position: absolute; bottom: 15px; right: 30px; font-size: 12px; color: #888; }
+</style>
+</head>
+<body>
+
+<div class="slide">
+<h1>Slide 1: Nguong va ly do</h1>
+<table>
+<tr><th>Nguong</th><th>Gia tri</th><th>Ly do tu phan bo</th></tr>
+<tr><td>calib_min_frames</td><td>3</td><td>20 frame/seq; calib lech lien tuc; 3 frame loc nhieu 1-2 frame</td></tr>
+<tr><td>moving_px</td><td>6.0 px</td><td>Residual binh thuong 1.4-4.8 px (40 track); 6 px tach P95+</td></tr>
+<tr><td>size_cv</td><td>0.05</td><td>38/41 track = 0.0; seq01 track_003 = 0.1111; 0.05 tach ro</td></tr>
+<tr><td>yaw_jump_deg</td><td>120 deg</td><td>Hau het 0.0 deg; seq03 track_002 = 180 deg; 120 bat flip</td></tr>
+<tr><td>v_max_car_ms</td><td>50 m/s</td><td>Track nhanh nhat 13.36 m/s; 50 m/s gioi han vat ly xe con</td></tr>
+<tr><td>no_support_frames</td><td>3</td><td>seq04 track_090 chi 8 frame, khong co diem; 3 frame bat ghost</td></tr>
+</table>
+<div class="footer">Nhom N05 - K5-L2 - Day 27</div>
+</div>
+
+<div class="slide">
+<h1>Slide 2: Mot co dung — precision 100%</h1>
+<h2>Co dung: seq01 / cam03 / calib_step 1.10 deg</h2>
+<ul>
+<li>Xe do track_001 lech 15.9 px, xe chay track_008 lech 14.4 px tren cam03</li>
+<li>Gap moving-static chi -1.4 px => calib (lech co dinh)</li>
+<li>Cam01 (2.1 px) va cam05 (2.8 px) OK => chi cam03 bi lech</li>
+</ul>
+<h2>Tong hop: 8 co, 8 dung, 0 false positive</h2>
+<table>
+<tr><th>Luat</th><th>Precision</th></tr>
+<tr><td>calib_step</td><td>1/1</td></tr>
+<tr><td>moving_only</td><td>1/1</td></tr>
+<tr><td>size_plausible / size_drift / yaw_flip</td><td>1/1 moi loai</td></tr>
+<tr><td>implied_speed</td><td>2/2</td></tr>
+<tr><td>no_support</td><td>1/1</td></tr>
+</table>
+<div class="footer">Nhom N05 - K5-L2 - Day 27</div>
+</div>
+
+<div class="slide">
+<h1>Slide 3: Calibration hay dong bo?</h1>
+<h2>Seq01 cam03 — CALIBRATION (SNS)</h2>
+<table>
+<tr><th>Doi tuong</th><th>Loai</th><th>Residual (px)</th></tr>
+<tr><td>track_001</td><td>Xe do</td><td>15.9 px</td></tr>
+<tr><td>track_008</td><td>Xe chay (13.05 m/s)</td><td>14.4 px</td></tr>
+</table>
+<p>Gap -1.4 px => ca xe do lan xe chay deu lech tuong tu => <strong>CALIBRATION</strong></p>
+<h2>Seq03 cam05 — DONG BO (SNS/PRC)</h2>
+<table>
+<tr><th>Doi tuong</th><th>Loai</th><th>Residual (px)</th></tr>
+<tr><td>track_001</td><td>Xe do</td><td>1.8 px</td></tr>
+<tr><td>track_010</td><td>Xe chay (nhanh nhat)</td><td>79.8 px</td></tr>
+</table>
+<p>Xe do khop (1.8 px) nhung xe chay lech nhieu (median 20.5 px), gap 18.7 px => <strong>DONG BO</strong></p>
+<div class="footer">Nhom N05 - K5-L2 - Day 27</div>
+</div>
+
+<div class="slide">
+<h1>Slide 4: Ket qua sequence 05 (holdout)</h1>
+<table>
+<tr><th>Co</th><th>Chi tiet</th><th>Ket qua xac nhan</th></tr>
+<tr><td>calib_step cam01</td><td>0.75 deg, frame 12-19</td><td>Dung — track_001 lech 11.6 px; Hold (can xac dinh pham vi)</td></tr>
+<tr><td>implied_speed track_003</td><td>95 m/s, frame 14-15</td><td>Dung — xe do nhay xa; ID switch; LBL</td></tr>
+<tr><td>implied_speed track_008</td><td>91 m/s, frame 14-15</td><td>Dung — xe chay nhay xa; ID switch; LBL</td></tr>
+</table>
+<p><strong>3 co, 3 dung, 0 false positive.</strong> Nguong tong quat hoa tot tu seq 01-04.</p>
+<p>Bat duoc 1 loi calib (cam01), 2 ID switch (track_003, track_008).</p>
+<div class="footer">Nhom N05 - K5-L2 - Day 27</div>
+</div>
+
+<div class="slide">
+<h1>Slide 5: Quyet dinh va dieu kien</h1>
+<table>
+<tr><th>Don vi</th><th>Quyet dinh</th><th>Dieu kien</th></tr>
+<tr><td>seq01 cam01, cam05</td><td>Release</td><td>-</td></tr>
+<tr><td>seq01 cam03 tu frame 8</td><td>Rework</td><td>Calib lai cam03, chay lai kiem tra < 0.5 deg</td></tr>
+<tr><td>seq02 (toan bo)</td><td>Release</td><td>Sequence sach, khong co co</td></tr>
+<tr><td>seq03 cam01, cam03</td><td>Release</td><td>-</td></tr>
+<tr><td>seq03 cam05</td><td>Rework</td><td>Fix dong bo timestamp cam05, gap < 6 px</td></tr>
+<tr><td>seq04 (toan bo)</td><td>Release</td><td>-</td></tr>
+<tr><td>seq05 cam01 tu frame 12</td><td>Hold</td><td>Kiem residual frame 0-11; Rework frame 12+</td></tr>
+<tr><td>seq05 cam03, cam05</td><td>Release</td><td>-</td></tr>
+</table>
+<p>Tong: 10/15 camera-seq Release, 2 Rework (calib + sync), 1 Hold</p>
+<div class="footer">Nhom N05 - K5-L2 - Day 27</div>
+</div>
+
+</body>
+</html>
